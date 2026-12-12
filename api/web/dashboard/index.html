@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recommendation Engine Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <a href="#top" class="page-title">Recommendation Engine</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#recommendations">Recommendations</a>
+        <a href="#similar">Similar</a>
+        <a href="#trending">Trending</a>
+        <a href="#models">Models</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="intro">
+      <h1>Recommendation Engine</h1>
+      <p class="help-text">Internal testing on the Retailrocket sample</p>
+    </section>
+
+    <div class="grid grid-2-col">
+      <section id="recommendations" class="card">
+        <h2>User recommendations</h2>
+        <p class="help-text">Enter a visitor ID from the dataset.</p>
+        <form id="user-form" novalidate>
+          <div class="form-group">
+            <label for="user-id">User ID</label>
+            <input type="text" id="user-id" class="input-field" inputmode="numeric" placeholder="Enter user ID..." autocomplete="off" required>
+          </div>
+          <div class="form-group">
+            <label for="user-model">Model</label>
+            <select id="user-model" class="input-field">
+              <option value="hybrid">Hybrid</option>
+              <option value="popularity">Popularity</option>
+              <option value="mf">Matrix Factorization</option>
+              <option value="ncf">Neural CF</option>
+              <option value="content">Content-based</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Get recommendations</button>
+        </form>
+        <div id="user-results" class="results" aria-live="polite">
+          <div class="message message-info">Enter a user ID to see recommendations.</div>
+        </div>
+      </section>
+
+      <section id="similar" class="card">
+        <h2>Similar products</h2>
+        <p class="help-text">Find products like one you choose.</p>
+        <form id="similar-form" novalidate>
+          <div class="form-group">
+            <label for="similar-item-id">Product ID</label>
+            <input type="text" id="similar-item-id" class="input-field" inputmode="numeric" placeholder="Enter product ID..." autocomplete="off" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Find similar</button>
+        </form>
+        <div id="similar-results" class="results" aria-live="polite">
+          <div class="message message-info">Enter a product ID to see similar products.</div>
+        </div>
+      </section>
+    </div>
+
+    <section id="trending" class="card section">
+      <div class="card-header">
+        <div>
+          <h2>Trending products</h2>
+          <p class="help-text">Last 7 days of the data. Views count 1, add-to-carts 3, purchases 5.</p>
+        </div>
+        <button type="button" id="trending-refresh" class="btn btn-secondary">Refresh</button>
+      </div>
+      <div id="trending-results" class="results" aria-live="polite">
+        <div class="message message-info">Loading trending products...</div>
+      </div>
+    </section>
+
+    <section id="models" class="card section">
+      <h2>Model comparison</h2>
+      <p class="help-text">Saved test results. Higher is better. The best NDCG@10 row is highlighted.</p>
+      <div id="model-results" class="results" aria-live="polite">
+        <div class="message message-info">Loading evaluation results...</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

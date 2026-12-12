@@ -1,0 +1,12 @@
+pyyaml
+python-dotenv
+pandas
+numpy
+scikit-learn
+torch
+fastapi
+uvicorn
+pydantic
+matplotlib
+jupyter
+pytest

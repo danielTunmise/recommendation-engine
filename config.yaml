@@ -1,0 +1,32 @@
+row_limit: 100000
+
+event_weights:
+  view: 1
+  addtocart: 3
+  transaction: 5
+
+paths:
+  raw_data: data/raw
+  processed: data/processed
+  models: saved_models
+  db: data/recsys.db
+
+split:
+  train: 0.7
+  val: 0.15
+  test: 0.15
+
+model_hyperparameters:
+  emb_dim: 32
+  lr: 0.001
+  epochs: 10
+  early_stopping_patience: 3
+  batch_size: 256
+  dropout: 0.2
+
+trending_weights:
+  view: 1
+  addtocart: 3
+  transaction: 5
+
+trending_window_days: 7

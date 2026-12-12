@@ -1,0 +1,1 @@
+{"metric": "hit_rate@10", "model": 0.0, "baseline": 0.0002952552481620361, "higher_is_better": true, "train_rows": 80000, "test_rows": 20000, "split": "time", "target_shuffled": true}

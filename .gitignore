@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+
+saved_models/
+data/processed/
+data/recsys.db
+check2.py
+check3.py
+api_check.txt
+dash_check.txt
+*_check.txt
+*_out.txt
+
+data/
